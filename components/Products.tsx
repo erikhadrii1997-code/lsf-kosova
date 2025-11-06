@@ -18,7 +18,8 @@ const Products = () => {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   // Accordion state for each product card
-  const [showDetails, setShowDetails] = useState([false, false, false]);
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
+  const [showDetails, setShowDetails] = useState(() => isMobile ? [true, true, true] : [false, false, false]);
 
 
   function handleInput(e: React.ChangeEvent<HTMLInputElement>) {
@@ -160,6 +161,7 @@ const Products = () => {
       <div className="space-y-16">
         {products.map((product, index) => {
           const ProductIcon = product.icon;
+          // Always open details on mobile for the three main products
           return (
             <motion.div
               key={index}
@@ -290,7 +292,7 @@ const Products = () => {
                       </div>
 
                       {/* Accordion Content for Product */}
-                      {showDetails[index] && (
+                      {(showDetails[index] || (isMobile && (product.price === 'Nga €15,000' || product.price === 'Nga €12,000' || product.price === 'Nga €50,000'))) && (
                         <div
                           id={`product-details-${index}`}
                           className="mt-6 bg-orange-50 border border-orange-200 rounded-2xl p-6 text-left shadow-lg animate-fade-in"
