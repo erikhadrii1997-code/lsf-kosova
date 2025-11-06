@@ -1,0 +1,142 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { useInView } from 'react-intersection-observer'
+
+const VacationHomesContent = () => {
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  })
+
+  const types = [
+    {
+      title: 'Tipi A',
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/fotolsf2-900x600.jpg',
+      description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
+    },
+    {
+      title: 'Tipi B',
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png',
+      description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
+    },
+    {
+      title: 'Tipi C',
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/viber_image_2023-01-05_11-45-08-469-900x600.jpg',
+      description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
+    },
+  ]
+
+  return (
+    <section className="py-24 relative overflow-hidden" ref={ref}>
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-dark-900 to-dark-800"></div>
+
+      {/* Background Elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-primary-500 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-600 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        {/* Description with Premium White Frame */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 max-w-4xl mx-auto relative group"
+        >
+          {/* Outer Glow Effect */}
+          <div className="absolute -inset-4 bg-gradient-to-br from-orange-500/20 via-orange-600/10 to-orange-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          {/* Main White Frame */}
+          <div className="relative bg-white rounded-3xl shadow-2xl border-4 border-gray-100 p-6 md:p-8 group-hover:border-orange-200 transition-all duration-500">
+            {/* Decorative Corner Elements */}
+            <div className="absolute top-4 left-4 w-8 h-8 border-l-4 border-t-4 border-orange-500/30 rounded-tl-lg"></div>
+            <div className="absolute top-4 right-4 w-8 h-8 border-r-4 border-t-4 border-orange-500/30 rounded-tr-lg"></div>
+            <div className="absolute bottom-4 left-4 w-8 h-8 border-l-4 border-b-4 border-orange-500/30 rounded-bl-lg"></div>
+            <div className="absolute bottom-4 right-4 w-8 h-8 border-r-4 border-b-4 border-orange-500/30 rounded-br-lg"></div>
+            
+            {/* Content */}
+            <div className="relative z-10">
+              {/* Text Container */}
+              <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 md:p-8 border-2 border-orange-100/50 shadow-inner">
+                <p className="text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed">
+                  Shtëpi pa leje ndërtimi, me <span className="font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-md">teknologji inovative</span>, ndërtim i shpejtë dhe i lirë duke filluar nga <span className="font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-md">13,500€</span> për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve. Shpejtë dhe më lirë se të gjitha metodat tjera të ndërtimit.
+                </p>
+              </div>
+            </div>
+            
+            {/* Accent Line */}
+            <div className="absolute left-0 top-1/2 w-2 h-32 bg-gradient-to-b from-orange-500 to-orange-600 rounded-r-full opacity-60 group-hover:opacity-100 group-hover:h-40 transition-all duration-500 transform -translate-y-1/2"></div>
+          </div>
+        </motion.div>
+
+        {/* Types - Separated Photos and Cards */}
+        <div className="space-y-16">
+          {types.map((type, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
+            >
+              <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
+                <img
+                  src={type.image}
+                  alt={type.title}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+
+              {/* Content Card Section - Separated */}
+              <motion.div
+                initial={{ opacity: 0, x: index % 2 === 1 ? -50 : 50 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: index * 0.2 + 0.2 }}
+                className="flex-1 w-full relative group"
+              >
+                {/* Outer Glow Effect */}
+                <div className="absolute -inset-4 bg-gradient-to-br from-orange-500/20 via-orange-600/10 to-orange-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                {/* Main White Frame */}
+                <div className="relative bg-white rounded-3xl shadow-2xl border-4 border-gray-100 p-6 md:p-8 group-hover:border-orange-200 transition-all duration-500">
+                  {/* Decorative Corner Elements */}
+                  <div className="absolute top-4 left-4 w-8 h-8 border-l-4 border-t-4 border-orange-500/30 rounded-tl-lg"></div>
+                  <div className="absolute top-4 right-4 w-8 h-8 border-r-4 border-t-4 border-orange-500/30 rounded-tr-lg"></div>
+                  <div className="absolute bottom-4 left-4 w-8 h-8 border-l-4 border-b-4 border-orange-500/30 rounded-bl-lg"></div>
+                  <div className="absolute bottom-4 right-4 w-8 h-8 border-r-4 border-b-4 border-orange-500/30 rounded-br-lg"></div>
+                  
+                  {/* Content */}
+                  <div className="relative z-10">
+                    {/* Header */}
+                    <div className="mb-6">
+                      <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        {type.title}
+                      </h3>
+                      <div className="w-24 h-1.5 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full"></div>
+                    </div>
+                    
+                    {/* Description */}
+                    <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border-2 border-orange-100/50 shadow-inner">
+                      <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+                        {type.description}
+                      </p>
+                    </div>
+                    
+                    {/* Accent Line */}
+                    <div className="absolute left-0 top-1/2 w-2 h-32 bg-gradient-to-b from-orange-500 to-orange-600 rounded-r-full opacity-60 group-hover:opacity-100 group-hover:h-40 transition-all duration-500 transform -translate-y-1/2"></div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default VacationHomesContent
+
