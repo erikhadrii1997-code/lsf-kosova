@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Home, Truck, Factory, ArrowRight, Check } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 
 const Products = () => {
@@ -18,8 +18,13 @@ const Products = () => {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   // Accordion state for each product card
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
-  const [showDetails, setShowDetails] = useState(() => isMobile ? [true, true, true] : [false, false, false]);
+  const [showDetails, setShowDetails] = useState([false, false, false]);
+  // Client-side mobile detection and force open details
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 640) {
+      setShowDetails([true, true, true]);
+    }
+  }, []);
 
 
   function handleInput(e: React.ChangeEvent<HTMLInputElement>) {
@@ -292,7 +297,7 @@ const Products = () => {
                       </div>
 
                       {/* Accordion Content for Product */}
-                      {(showDetails[index] || (isMobile && (product.price === 'Nga €15,000' || product.price === 'Nga €12,000' || product.price === 'Nga €50,000'))) && (
+                      {showDetails[index] && (
                         <div
                           id={`product-details-${index}`}
                           className="mt-6 bg-orange-50 border border-orange-200 rounded-2xl p-6 text-left shadow-lg animate-fade-in"
