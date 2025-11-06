@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Home, Truck, Factory, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
+
 
 const ProductsContent = () => {
   const [ref, inView] = useInView({
@@ -166,9 +166,8 @@ const ProductsContent = () => {
                           {/* Photo Container */}
                           <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800">
                             <div className="relative h-80 overflow-hidden">
-                              <Image
-                                {/* image removed */}
-                              />
+                              {/* image deleted */}
+
                               
                               {/* Gradient Overlay */}
                               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
