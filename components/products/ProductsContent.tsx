@@ -18,7 +18,7 @@ const ProductsContent = () => {
       title: 'Shtëpi Vikendi',
       description:
         'Shtëpi moderne dhe komode për pushime, të dizajnuara me teknologjinë Light Steel Framing për komfort maksimal dhe qëndrueshmëri.',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/9-1-900x600.png',
+  // image removed
       link: '/shtepi-vikendi',
       color: 'from-orange-500 to-orange-600',
       bgColor: 'bg-orange-500/10',
@@ -29,7 +29,7 @@ const ProductsContent = () => {
       title: 'Shtëpi Mobile',
       description:
         'Shtëpi mobile të përshtatshme për çdo vend, të lehta për transportim dhe montim, ideale për zgjidhje fleksibël të strehimit.',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png',
+  // image removed
       link: '/shtepi-mobile',
       color: 'from-orange-500 to-orange-600',
       bgColor: 'bg-orange-500/10',
@@ -40,7 +40,7 @@ const ProductsContent = () => {
       title: 'Objekte Industriale',
       description:
         'Halla dhe objekte industriale të mëdha, të ndërtuara me teknologjinë e Light Steel Framing për qëndrueshmëri dhe funksionalitet.',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/industrial-agricultural-warehouses-farms-on-light-structure-781x521.jpg',
+  // image removed
       link: '/objekte-industriale',
       color: 'from-orange-500 to-red-500',
       bgColor: 'bg-orange-500/10',
@@ -167,11 +167,7 @@ const ProductsContent = () => {
                           <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800">
                             <div className="relative h-80 overflow-hidden">
                               <Image
-                                src={product.image}
-                                alt={product.title}
-                                fill
-                                className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                {/* image removed */}
                               />
                               
                               {/* Gradient Overlay */}

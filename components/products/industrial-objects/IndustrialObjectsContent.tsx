@@ -14,7 +14,7 @@ const IndustrialObjectsContent = () => {
     {
       title: 'Fabrika',
       icon: Factory,
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/frame-factory-website-900x700.jpg',
+  // image removed
       description: 'Ndërtim i fabrikave moderne me teknologjinë Light Steel Framing, duke ofruar hapësira të mëdha dhe qëndrueshmëri të lartë.',
       color: 'from-orange-500 to-red-500',
     },
@@ -87,11 +87,7 @@ const IndustrialObjectsContent = () => {
                 className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
               >
                 <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
-                  <img
-                    src={type.image}
-                    alt={type.title}
-                    className="object-cover w-full h-full"
-                  />
+                  {/* image removed */}
                 </div>
 
                 {/* Content Card Section - Separated */}

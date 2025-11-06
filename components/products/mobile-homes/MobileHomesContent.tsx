@@ -12,17 +12,17 @@ const MobileHomesContent = () => {
   const types = [
     {
       title: '1 dhomë gjumi',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/02/323338674_879778663163228_7516133667465067854_n-900x700.jpg',
+       // image removed
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
     {
       title: '2 dhoma gjumi',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/14-900x700.png',
+       // image removed
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
     {
       title: 'Loft',
-      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/10-1-900x700.png',
+       // image removed
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
   ]
@@ -83,11 +83,7 @@ const MobileHomesContent = () => {
               className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
             >
               <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
-                <img
-                  src={type.image}
-                  alt={type.title}
-                  className="object-cover w-full h-full"
-                />
+                {/* image removed */}
               </div>
 
               {/* Content Card Section - Separated */}
