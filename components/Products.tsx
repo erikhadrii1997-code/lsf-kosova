@@ -4,7 +4,7 @@ const products = [
   {
     title: 'Shtëpi Vikendi',
     price: 'Nga €15,000',
-  // image removed
+
     description: 'Shtëpi moderne dhe komode për pushime, të dizajnuara me teknologjinë Light Steel Framing për komfort maksimal dhe qëndrueshmëri.',
     features: [
       'Dizajn Modern',
