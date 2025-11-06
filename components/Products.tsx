@@ -19,21 +19,8 @@ const Products = () => {
   const [success, setSuccess] = useState(false);
   // Accordion state for each product card
   const [showDetails, setShowDetails] = useState([false, false, false]);
-  // Client-side mobile detection and force open details
-  useEffect(() => {
-    function handleResize() {
-      if (window.innerWidth <= 640) {
-        setShowDetails([true, true, true]);
-      } else {
-        setShowDetails([false, false, false]);
-      }
-    }
-    if (typeof window !== 'undefined') {
-      handleResize(); // Initial check
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
-  }, []);
+  // Simple mobile detection
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
 
 
   function handleInput(e: React.ChangeEvent<HTMLInputElement>) {
@@ -293,20 +280,23 @@ const Products = () => {
                           Porosit Tani
                           <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                         </motion.button>
-                        <button
-                          type="button"
-                          className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-300 flex items-center gap-2 shadow-xl hover:shadow-2xl mx-auto"
-                          onClick={() => setShowDetails(arr => arr.map((v, i) => i === index ? !v : v))}
-                          aria-expanded={showDetails[index]}
-                          aria-controls={`product-details-${index}`}
-                        >
-                          Më shumë
-                          <ArrowRight className="h-5 w-5 transition-transform" />
-                        </button>
+                        {/* Only show accordion button if not mobile or not main products */}
+                        {!(isMobile && (product.price === 'Nga €15,000' || product.price === 'Nga €12,000' || product.price === 'Nga €50,000')) && (
+                          <button
+                            type="button"
+                            className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:from-orange-600 hover:to-orange-700 transition-all duration-300 flex items-center gap-2 shadow-xl hover:shadow-2xl mx-auto"
+                            onClick={() => setShowDetails(arr => arr.map((v, i) => i === index ? !v : v))}
+                            aria-expanded={showDetails[index]}
+                            aria-controls={`product-details-${index}`}
+                          >
+                            Më shumë
+                            <ArrowRight className="h-5 w-5 transition-transform" />
+                          </button>
+                        )}
                       </div>
 
                       {/* Accordion Content for Product */}
-                      {showDetails[index] && (
+                      {(showDetails[index] || (isMobile && (product.price === 'Nga €15,000' || product.price === 'Nga €12,000' || product.price === 'Nga €50,000'))) && (
                         <div
                           id={`product-details-${index}`}
                           className="mt-6 bg-orange-50 border border-orange-200 rounded-2xl p-6 text-left shadow-lg animate-fade-in"
