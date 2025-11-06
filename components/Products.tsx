@@ -47,7 +47,7 @@ export default function Products() {
     <div>
       {products.map((product, index) => (
         <div key={index}>
-          <Image src={product.image} alt={product.title} width={350} height={220} />
+          // ...photo removed
           <div>{product.price}</div>
           <div>{product.title}</div>
           <div>{product.description}</div>
