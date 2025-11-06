@@ -14,6 +14,19 @@ const products = [
       'Çmim Konkurrues',
     ],
   },
+  {
+    title: 'Shtëpi Mobile',
+    price: 'Nga €12,000',
+    image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png',
+    description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë',
+    features: [
+      'Portabilitet',
+      'Montim i Shpejtë',
+      'Më Pak Mbetje',
+      'Dizajn Fleksibël',
+      'Transport i Lehtë',
+    ],
+  },
 ];
 
 import Image from 'next/image';
