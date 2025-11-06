@@ -1,10 +1,10 @@
-import Image from 'next/image';
+
 
 const products = [
   {
     title: 'Shtëpi Vikendi',
     price: 'Nga €15,000',
-    image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/9-1-900x600.png',
+  // image removed
     description: 'Shtëpi moderne dhe komode për pushime, të dizajnuara me teknologjinë Light Steel Framing për komfort maksimal dhe qëndrueshmëri.',
     features: [
       'Dizajn Modern',
@@ -17,7 +17,7 @@ const products = [
   {
     title: 'Shtëpi Mobile',
     price: 'Nga €12,000',
-    image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png',
+  // image removed
     description: 'Shtëpi mobile të përshtatshme për çdo vend, të lehta për transportim dhe montim, ideale për zgjidhje fleksibël të strehimit.',
     features: [
       'Portabilitet',
@@ -30,7 +30,7 @@ const products = [
   {
     title: 'Objekte Industriale',
     price: 'Nga €50,000',
-    image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/industrial-agricultural-warehouses-farms-on-light-structure-781x521.jpg',
+  // image removed
     description: 'Halla dhe objekte industriale të mëdha, të ndërtuara me teknologjinë e Light Steel Framing për qëndrueshmëri dhe funksionalitet.',
     features: [
       'Hapësira të Mëdha',
@@ -47,7 +47,7 @@ export default function Products() {
     <div>
       {products.map((product, index) => (
         <div key={index}>
-          // ...photo removed
+          // photo removed
           <div>{product.price}</div>
           <div>{product.title}</div>
           <div>{product.description}</div>
