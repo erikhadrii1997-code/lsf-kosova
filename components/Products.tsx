@@ -21,8 +21,17 @@ const Products = () => {
   const [showDetails, setShowDetails] = useState([false, false, false]);
   // Client-side mobile detection and force open details
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 640) {
-      setShowDetails([true, true, true]);
+    function handleResize() {
+      if (window.innerWidth <= 640) {
+        setShowDetails([true, true, true]);
+      } else {
+        setShowDetails([false, false, false]);
+      }
+    }
+    if (typeof window !== 'undefined') {
+      handleResize(); // Initial check
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
     }
   }, []);
 
