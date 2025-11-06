@@ -144,75 +144,12 @@ const ProductsContent = () => {
                 initial={{ opacity: 0, y: 50 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
+                className="w-full"
               >
-                {/* Image Section - Separated */}
                 <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 1 ? 50 : -50 }}
+                  initial={{ opacity: 0, x: index % 2 === 1 ? -30 : 30 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.6, delay: index * 0.2 + 0.1 }}
-                  className="flex-1 w-full group"
-                >
-                  <div className="relative">
-                    {/* Outer Glow Effect */}
-                    <div className={`absolute -inset-4 bg-gradient-to-br ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'from-orange-500/30 via-orange-600/20 to-orange-500/30' : 'from-primary-500/30 via-primary-600/20 to-primary-500/30'} rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-                    
-                    {/* Main Frame Container */}
-                    <div className="relative transform group-hover:scale-[1.02] transition-all duration-500">
-                      {/* Premium Frame with Gradient Border */}
-                      <div className={`relative bg-gradient-to-br from-white via-gray-50 to-white rounded-3xl p-2 shadow-2xl border-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-200 group-hover:border-orange-300' : 'border-gray-100 group-hover:border-primary-300'} transition-all duration-500`}>
-                        {/* Inner Frame */}
-                        <div className="relative bg-gradient-to-br from-gray-100 to-white rounded-2xl p-1">
-                          {/* Photo Container */}
-                          <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800">
-                            <div className="relative h-80 overflow-hidden">
-                              {/* image deleted */}
-
-                              
-                              {/* Gradient Overlay */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                              
-                              {/* Animated Border Glow */}
-                              <div className={`absolute inset-0 border-2 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500/0 group-hover:border-orange-500/60' : 'border-primary-500/0 group-hover:border-primary-500/60'} rounded-xl transition-all duration-500`}></div>
-                              
-                              {/* Professional Corner Brackets */}
-                              <div className="absolute inset-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                <div className={`absolute top-0 left-0 w-10 h-10 border-l-3 border-t-3 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500' : 'border-white'} shadow-lg`}></div>
-                                <div className={`absolute top-0 right-0 w-10 h-10 border-r-3 border-t-3 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500' : 'border-white'} shadow-lg`}></div>
-                                <div className={`absolute bottom-0 left-0 w-10 h-10 border-l-3 border-b-3 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500' : 'border-white'} shadow-lg`}></div>
-                                <div className={`absolute bottom-0 right-0 w-10 h-10 border-r-3 border-b-3 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500' : 'border-white'} shadow-lg`}></div>
-                              </div>
-                              
-                              {/* Icon Badge */}
-                              <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                                <div className={`w-14 h-14 bg-gradient-to-br ${product.color} rounded-xl flex items-center justify-center shadow-xl border-2 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-400/30' : 'border-white/20'}`}>
-                                  <ProductIcon className="h-7 w-7 text-white" />
-                                </div>
-                              </div>
-                              
-                              {/* Decorative Accent Lines */}
-                              <div className={`absolute top-1/2 left-0 w-2 h-20 bg-gradient-to-b ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'from-orange-500 to-orange-600' : 'from-primary-500 to-primary-600'} rounded-r-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-1/2`}></div>
-                              <div className={`absolute top-1/2 right-0 w-2 h-20 bg-gradient-to-b ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'from-orange-500 to-orange-600' : 'from-primary-500 to-primary-600'} rounded-l-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-1/2`}></div>
-                              
-                              {/* Shine Effect */}
-                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Floating Accent Elements */}
-                      <div className={`absolute -top-3 -left-3 w-6 h-6 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'bg-orange-500' : 'bg-primary-500'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-lg ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'shadow-orange-500/50' : 'shadow-primary-500/50'}`}></div>
-                      <div className={`absolute -bottom-3 -right-3 w-5 h-5 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'bg-orange-600' : 'bg-primary-600'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 shadow-lg ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'shadow-orange-600/50' : 'shadow-primary-600/50'}`}></div>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Content Card Section - Separated */}
-                <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 1 ? -50 : 50 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: index * 0.2 + 0.2 }}
                   className="flex-1 w-full relative group"
                 >
                   {/* Outer Glow Effect */}
