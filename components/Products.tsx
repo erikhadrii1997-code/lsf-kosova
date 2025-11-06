@@ -27,6 +27,19 @@ const products = [
       'Transport i Lehtë',
     ],
   },
+  {
+    title: 'Objekte Industriale',
+    price: 'Nga €50,000',
+    image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/industrial-agricultural-warehouses-farms-on-light-structure-781x521.jpg',
+    description: 'Çeliku i lehtë apo Light Steel Framing ju mundëson që përveç shtëpive, të ndërtoni edhe objekte industriale, depo apo fabrika sipas dëshirës suaj.',
+    features: [
+      'Hapësira të Mëdha',
+      'Qëndrueshmëri',
+      'Kosto Efikase',
+      'Montim i Shpejtë',
+      'Funksionalitet',
+    ],
+  },
 ];
 
 import Image from 'next/image';
