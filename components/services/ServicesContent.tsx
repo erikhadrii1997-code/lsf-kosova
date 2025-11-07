@@ -116,12 +116,12 @@ const ServicesContent = () => {
             >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <motion.div
-                  initial={{ opacity: 0, x: -50 }}
+                  initial={{ opacity: 0, x: -40 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className="w-full"
                 >
-                  <div className="relative w-full max-w-2xl mx-auto overflow-hidden rounded-3xl shadow-2xl border-4 border-orange-200">
+                  <div className="w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-xl bg-gray-200">
                     <div className="relative aspect-[4/3]">
                       <Image
                         src="https://lsf-kosova.com/wp-content/uploads/2023/01/11-900x600.png"
@@ -130,16 +130,9 @@ const ServicesContent = () => {
                         priority
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
+                        unoptimized
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
                     </div>
-
-                    <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-sm text-gray-900 font-semibold px-4 py-2 rounded-full border border-orange-300 shadow-lg">
-                      Light Steel Framing
-                    </div>
-
-                    <div className="absolute -top-6 -left-6 w-20 h-20 bg-orange-500/20 rounded-full blur-2xl" aria-hidden="true"></div>
-                    <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-orange-400/20 rounded-full blur-2xl" aria-hidden="true"></div>
                   </div>
                 </motion.div>
 

@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Award, Users, Target, Zap, Building2, Shield, Lightbulb, CheckCircle } from 'lucide-react'
 
-import Image from 'next/image'
 import { useState } from 'react'
 
 const About = () => {
@@ -301,37 +300,13 @@ const About = () => {
               className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
             >
               <div className="flex-1">
-                <div className="relative group">
-                  {/* Professional White Frame System */}
-                  <div className="relative">
-                    
-                    {/* Premium White/Orange Frame Container - Responsive and Consistent */}
-                    <div className="relative group-hover:scale-[1.01] transition-all duration-500 ease-out">
-                      {/* Main White Frame with Orange Border and Corners */}
-                      <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-2xl overflow-hidden bg-white flex items-center justify-center shadow-2xl border-4 border-orange-200 relative">
-                        {/* Decorative Orange Corners */}
-                        <div className="absolute top-2 left-2 w-6 h-6 border-l-4 border-t-4 border-orange-500/60 rounded-tl-xl"></div>
-                        <div className="absolute top-2 right-2 w-6 h-6 border-r-4 border-t-4 border-orange-500/60 rounded-tr-xl"></div>
-                        <div className="absolute bottom-2 left-2 w-6 h-6 border-l-4 border-b-4 border-orange-500/60 rounded-bl-xl"></div>
-                        <div className="absolute bottom-2 right-2 w-6 h-6 border-r-4 border-b-4 border-orange-500/60 rounded-br-xl"></div>
-                        {/* Image */}
-                        <Image
-                          src={value.image}
-                          alt={value.title}
-                          width={900}
-                          height={600}
-                          className="object-cover w-full h-full rounded-xl"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          priority
-                        />
-                      </div>
-                    </div>
-                    {/* Clean Side Accent - Orange for consistency */}
-                    <div className="absolute -left-1 top-1/2 w-1 h-16 bg-orange-500 rounded-full opacity-80 group-hover:opacity-100 group-hover:h-20 transition-all duration-400 transform -translate-y-1/2"></div>
-                    <div className="absolute -left-2 bottom-1/4 w-1 h-12 bg-gradient-to-t from-orange-200 to-orange-400 rounded-full opacity-70 group-hover:opacity-100 group-hover:w-2 group-hover:h-16 group-hover:from-orange-400 group-hover:to-orange-600 transition-all duration-500 shadow-md"></div>
-                    <div className="absolute -right-2 top-1/3 w-1 h-12 bg-gradient-to-b from-orange-200 to-orange-400 rounded-full opacity-70 group-hover:opacity-100 group-hover:w-2 group-hover:h-16 group-hover:from-orange-400 group-hover:to-orange-600 transition-all duration-500 shadow-md"></div>
-                    <div className="absolute -right-2 bottom-1/3 w-1 h-12 bg-gradient-to-t from-orange-200 to-orange-400 rounded-full opacity-70 group-hover:opacity-100 group-hover:w-2 group-hover:h-16 group-hover:from-orange-400 group-hover:to-orange-600 transition-all duration-500 shadow-md"></div>
-                  </div>
+                <div className="w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-xl bg-gray-200">
+                  <img
+                    src={value.image ?? 'https://lsf-kosova.com/wp-content/uploads/2023/01/4-900x600.png'}
+                    alt={value.title}
+                    className="w-full h-60 sm:h-80 md:h-96 object-cover"
+                    loading="lazy"
+                  />
                 </div>
               </div>
               <div className="flex-1">
