@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Factory, Warehouse, Plane } from 'lucide-react'
+import Image from 'next/image'
 
 const IndustrialObjectsContent = () => {
   const [ref, inView] = useInView({
@@ -14,7 +15,7 @@ const IndustrialObjectsContent = () => {
     {
       title: 'Fabrika',
       icon: Factory,
-  // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/frame-factory-website-900x700.jpg',
       description: 'Ndërtim i fabrikave moderne me teknologjinë Light Steel Framing, duke ofruar hapësira të mëdha dhe qëndrueshmëri të lartë.',
       color: 'from-orange-500 to-red-500',
     },
@@ -86,9 +87,31 @@ const IndustrialObjectsContent = () => {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
               >
-                <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
-                  {/* image removed */}
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, x: index % 2 === 1 ? 40 : -40 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.6, delay: index * 0.2 + 0.1 }}
+                  className="flex-1 w-full"
+                >
+                  <div className="relative w-full max-w-xl mx-auto">
+                    <div className="absolute -inset-4 bg-gradient-to-br from-orange-500/25 via-orange-600/15 to-orange-500/25 rounded-3xl blur-2xl opacity-60" aria-hidden="true"></div>
+                    <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-4 border-orange-200 shadow-2xl bg-gray-100">
+                      <Image
+                        src={type.image ?? 'https://lsf-kosova.com/wp-content/uploads/2023/01/frame-factory-website-900x700.jpg'}
+                        alt={type.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                        priority={index === 0}
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+                      <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-orange-600 border border-orange-300 shadow-lg">
+                        {type.title}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
 
                 {/* Content Card Section - Separated */}
                 <motion.div

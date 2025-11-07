@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Home, Truck, Factory, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 
 const ProductsContent = () => {
@@ -18,7 +19,7 @@ const ProductsContent = () => {
       title: 'Shtëpi Vikendi',
       description:
         'Shtëpi moderne dhe komode për pushime, të dizajnuara me teknologjinë Light Steel Framing për komfort maksimal dhe qëndrueshmëri.',
-  // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/9-1-900x600.png',
       link: '/shtepi-vikendi',
       color: 'from-orange-500 to-orange-600',
       bgColor: 'bg-orange-500/10',
@@ -29,7 +30,7 @@ const ProductsContent = () => {
       title: 'Shtëpi Mobile',
       description:
         'Shtëpi mobile të përshtatshme për çdo vend, të lehta për transportim dhe montim, ideale për zgjidhje fleksibël të strehimit.',
-  // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png',
       link: '/shtepi-mobile',
       color: 'from-orange-500 to-orange-600',
       bgColor: 'bg-orange-500/10',
@@ -40,7 +41,7 @@ const ProductsContent = () => {
       title: 'Objekte Industriale',
       description:
         'Halla dhe objekte industriale të mëdha, të ndërtuara me teknologjinë e Light Steel Framing për qëndrueshmëri dhe funksionalitet.',
-  // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/industrial-agricultural-warehouses-farms-on-light-structure-781x521.jpg',
       link: '/objekte-industriale',
       color: 'from-orange-500 to-red-500',
       bgColor: 'bg-orange-500/10',
@@ -138,32 +139,67 @@ const ProductsContent = () => {
         <div className="space-y-16">
           {products.map((product, index) => {
             const ProductIcon = product.icon
+            const isOrangeTheme = product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile'
             return (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 50 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="w-full"
+                className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
               >
                 <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 1 ? -30 : 30 }}
+                  initial={{ opacity: 0, x: index % 2 === 1 ? 40 : -40 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.6, delay: index * 0.2 + 0.1 }}
+                  className="flex-1 w-full group"
+                >
+                  <div className="relative">
+                    <div className={`absolute -inset-4 bg-gradient-to-br ${isOrangeTheme ? 'from-orange-500/30 via-orange-600/15 to-orange-500/30' : 'from-primary-500/30 via-primary-600/15 to-primary-500/30'} rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+
+                    <div className={`relative bg-gradient-to-br from-white via-gray-50 to-white rounded-3xl p-2 shadow-2xl border-4 ${isOrangeTheme ? 'border-orange-200 group-hover:border-orange-300' : 'border-primary-200/60 group-hover:border-primary-300'} transition-all duration-500`}>
+                      <div className="relative bg-gradient-to-br from-gray-100 to-white rounded-2xl p-1">
+                        <div className="relative h-80 rounded-xl overflow-hidden">
+                          <Image
+                            src={product.image}
+                            alt={product.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+
+                          <div className={`absolute inset-0 border-2 ${isOrangeTheme ? 'border-orange-500/0 group-hover:border-orange-500/60' : 'border-primary-500/0 group-hover:border-primary-500/60'} rounded-xl transition-all duration-500`}></div>
+
+                          <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-gray-900 font-semibold shadow-lg border border-white/70">
+                            {product.title}
+                          </div>
+
+                          <div className={`absolute top-1/2 left-0 w-2 h-20 ${isOrangeTheme ? 'bg-gradient-to-b from-orange-500 to-orange-600' : 'bg-gradient-to-b from-primary-500 to-primary-600'} rounded-r-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-1/2`}></div>
+                          <div className={`absolute top-1/2 right-0 w-2 h-20 ${isOrangeTheme ? 'bg-gradient-to-b from-orange-500 to-orange-600' : 'bg-gradient-to-b from-primary-500 to-primary-600'} rounded-l-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform -translate-y-1/2`}></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className={`absolute -top-4 -left-4 w-6 h-6 ${isOrangeTheme ? 'bg-orange-500' : 'bg-primary-500'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-lg ${isOrangeTheme ? 'shadow-orange-500/50' : 'shadow-primary-500/50'}`}></div>
+                    <div className={`absolute -bottom-4 -right-4 w-6 h-6 ${isOrangeTheme ? 'bg-orange-600' : 'bg-primary-600'} rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 shadow-lg ${isOrangeTheme ? 'shadow-orange-600/50' : 'shadow-primary-600/50'}`}></div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: index % 2 === 1 ? -40 : 40 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.6, delay: index * 0.2 + 0.2 }}
                   className="flex-1 w-full relative group"
                 >
-                  {/* Outer Glow Effect */}
-                  <div className={`absolute -inset-4 bg-gradient-to-br ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'from-orange-500/20 via-orange-600/10 to-orange-500/20' : 'from-primary-500/20 via-primary-600/10 to-primary-500/20'} rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-                  
-                  {/* Main White Frame */}
-                  <div className={`relative bg-white rounded-3xl shadow-2xl border-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-100 group-hover:border-orange-200' : 'border-gray-100 group-hover:border-primary-200'} p-6 md:p-8 transition-all duration-500`}>
-                    {/* Decorative Corner Elements */}
-                    <div className={`absolute top-4 left-4 w-8 h-8 border-l-4 border-t-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-tl-lg`}></div>
-                    <div className={`absolute top-4 right-4 w-8 h-8 border-r-4 border-t-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-tr-lg`}></div>
-                    <div className={`absolute bottom-4 left-4 w-8 h-8 border-l-4 border-b-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-bl-lg`}></div>
-                    <div className={`absolute bottom-4 right-4 w-8 h-8 border-r-4 border-b-4 ${product.title === 'Shtëpi Vikendi' || product.title === 'Shtëpi Mobile' ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-br-lg`}></div>
-                    
-                    {/* Content */}
+                  <div className={`absolute -inset-4 bg-gradient-to-br ${isOrangeTheme ? 'from-orange-500/20 via-orange-600/10 to-orange-500/20' : 'from-primary-500/20 via-primary-600/10 to-primary-500/20'} rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+
+                  <div className={`relative bg-white rounded-3xl shadow-2xl border-4 ${isOrangeTheme ? 'border-orange-100 group-hover:border-orange-200' : 'border-gray-100 group-hover:border-primary-200'} p-6 md:p-8 transition-all duration-500`}>
+                    <div className={`absolute top-4 left-4 w-8 h-8 border-l-4 border-t-4 ${isOrangeTheme ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-tl-lg`}></div>
+                    <div className={`absolute top-4 right-4 w-8 h-8 border-r-4 border-t-4 ${isOrangeTheme ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-tr-lg`}></div>
+                    <div className={`absolute bottom-4 left-4 w-8 h-8 border-l-4 border-b-4 ${isOrangeTheme ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-bl-lg`}></div>
+                    <div className={`absolute bottom-4 right-4 w-8 h-8 border-r-4 border-b-4 ${isOrangeTheme ? 'border-orange-500/30' : 'border-primary-500/30'} rounded-br-lg`}></div>
+
                     <div className="relative z-10">
                       {/* Header */}
                       <div className="mb-6">
@@ -197,8 +233,7 @@ const ProductsContent = () => {
                           <ArrowRight className="ml-2 h-5 w-5 group-hover/btn:translate-x-1 transition-transform" />
                         </Link>
                       </div>
-                      
-                      {/* Accent Line */}
+
                       <div className={`absolute left-0 top-1/2 w-2 h-32 bg-gradient-to-b ${product.color} rounded-r-full opacity-60 group-hover:opacity-100 group-hover:h-40 transition-all duration-500 transform -translate-y-1/2`}></div>
                     </div>
                   </div>

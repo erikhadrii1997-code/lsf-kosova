@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { ArrowRight, Building2, Wrench, DraftingCompass, Settings } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const ServicesContent = () => {
   const [ref, inView] = useInView({
@@ -25,7 +26,7 @@ const ServicesContent = () => {
         'Montim & Instalim',
         'Kontroll Cilësie',
       ],
-      image: '/images/services/lsf.jpg',
+  // image removed
       link: '/services/construction-service-page',
       color: 'from-orange-500 to-red-500',
       bgColor: 'bg-orange-500/10',
@@ -42,7 +43,7 @@ const ServicesContent = () => {
         'Vizualizime 3D',
         'Dokumentacioni Teknik',
       ],
-      image: '/images/services/design.jpg',
+  // image removed
       link: '/services/design',
       color: 'from-blue-500 to-cyan-500',
       bgColor: 'bg-blue-500/10',
@@ -59,7 +60,7 @@ const ServicesContent = () => {
         'Fabrika',
         'Objekte Tregtare',
       ],
-      image: '/images/services/industrial.jpg',
+  // image removed
       link: '/services/industrial',
       color: 'from-green-500 to-emerald-500',
       bgColor: 'bg-green-500/10',
@@ -76,7 +77,7 @@ const ServicesContent = () => {
         'Vlerësim Kostoje',
         'Menaxhim Projektesh',
       ],
-      image: '/images/services/consulting.jpg',
+  // image removed
       link: '/services/consulting',
       color: 'from-purple-500 to-pink-500',
       bgColor: 'bg-purple-500/10',
@@ -114,13 +115,33 @@ const ServicesContent = () => {
               className="mb-24"
             >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
-                  <img
-                    src="https://lsf-kosova.com/wp-content/uploads/2023/01/11-900x600.png"
-                    alt="Light Steel Framing"
-                    className="object-cover w-full h-full"
-                  />
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="w-full"
+                >
+                  <div className="relative w-full max-w-2xl mx-auto overflow-hidden rounded-3xl shadow-2xl border-4 border-orange-200">
+                    <div className="relative aspect-[4/3]">
+                      <Image
+                        src="https://lsf-kosova.com/wp-content/uploads/2023/01/11-900x600.png"
+                        alt="Light Steel Framing"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+                    </div>
+
+                    <div className="absolute top-5 left-5 bg-white/90 backdrop-blur-sm text-gray-900 font-semibold px-4 py-2 rounded-full border border-orange-300 shadow-lg">
+                      Light Steel Framing
+                    </div>
+
+                    <div className="absolute -top-6 -left-6 w-20 h-20 bg-orange-500/20 rounded-full blur-2xl" aria-hidden="true"></div>
+                    <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-orange-400/20 rounded-full blur-2xl" aria-hidden="true"></div>
+                  </div>
+                </motion.div>
 
                 {/* Content with Premium White Design */}
                 <motion.div

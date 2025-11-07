@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import Image from 'next/image'
 
 const MobileHomesContent = () => {
   const [ref, inView] = useInView({
@@ -12,17 +13,17 @@ const MobileHomesContent = () => {
   const types = [
     {
       title: '1 dhomë gjumi',
-       // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/02/323338674_879778663163228_7516133667465067854_n-900x700.jpg',
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
     {
       title: '2 dhoma gjumi',
-       // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/14-900x700.png',
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
     {
       title: 'Loft',
-       // image removed
+      image: 'https://lsf-kosova.com/wp-content/uploads/2023/01/10-1-900x700.png',
       description: 'Shtëpi pa leje ndërtimi, me teknologji inovative, ndërtim i shpejtë dhe i lirë duke filluar nga 13,500€ për shtëpi me një dhomë gjumi. Hekur i rezistueshëm ndaj lagështisë, korozionit dhe tërmeteve.',
     },
   ]
@@ -82,9 +83,31 @@ const MobileHomesContent = () => {
               transition={{ duration: 0.6, delay: index * 0.2 }}
               className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12`}
             >
-              <div className="w-full max-w-md h-60 sm:h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center shadow-xl border-4 border-gray-200">
-                {/* image removed */}
-              </div>
+              <motion.div
+                initial={{ opacity: 0, x: index % 2 === 1 ? 40 : -40 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: index * 0.2 + 0.1 }}
+                className="flex-1 w-full"
+              >
+                <div className="relative w-full max-w-xl mx-auto">
+                  <div className="absolute -inset-4 bg-gradient-to-br from-orange-500/25 via-orange-600/15 to-orange-500/25 rounded-3xl blur-2xl opacity-60" aria-hidden="true"></div>
+                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-4 border-orange-200 shadow-2xl bg-gray-100">
+                    <Image
+                      src={type.image ?? 'https://lsf-kosova.com/wp-content/uploads/2023/01/13-900x600.png'}
+                      alt={type.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                      priority={index === 0}
+                      unoptimized
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-orange-600 border border-orange-300 shadow-lg">
+                      {type.title}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
 
               {/* Content Card Section - Separated */}
               <motion.div
